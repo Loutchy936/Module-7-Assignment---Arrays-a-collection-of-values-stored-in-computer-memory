@@ -1,0 +1,43 @@
+START
+    DECLARE ADD_IN_NAMES as an array:
+        "whipped cream"
+        "cinnamon"
+        "chocolate sauce"
+        "amaretto"
+
+    DECLARE ADD_IN_PRICES as an array:
+        0.89, 0.25, 0.59, 1.50
+
+    DECLARE total = 2.00
+    DECLARE item
+    DECLARE position
+
+    OUTPUT "Welcome to Jumpin' Jive Coffee Shop"
+
+    WHILE TRUE
+        INPUT item
+
+        IF item equals "done" THEN
+            EXIT WHILE
+        END IF
+
+        SET position = -1
+
+        FOR counter = 0 TO 3
+            IF item equals ADD_IN_NAMES[counter] THEN
+                SET position = counter
+                EXIT FOR
+            END IF
+        END FOR
+
+        IF position is not -1 THEN
+            SET price = ADD_IN_PRICES[position]
+            OUTPUT item and price
+            SET total = total + price
+        ELSE
+            OUTPUT "Sorry, we do not carry that"
+        END IF
+    END WHILE
+
+    OUTPUT total
+STOP

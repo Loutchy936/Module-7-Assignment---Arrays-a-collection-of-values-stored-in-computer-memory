@@ -1,0 +1,23 @@
+START
+    DECLARE numbers as an empty array
+    DECLARE number
+    DECLARE SENTINEL = -1
+    DECLARE MAXIMUM = 20
+
+    WHILE length of numbers is less than 20
+        OUTPUT "Enter a number, or -1 to stop"
+        INPUT number
+
+        IF number equals SENTINEL THEN
+            EXIT WHILE
+        ELSE
+            ADD number to numbers
+        END IF
+    END WHILE
+
+    OUTPUT "Numbers in reverse order"
+
+    FOR position = length of numbers - 1 DOWN TO 0
+        OUTPUT numbers[position]
+    END FOR
+STOP
